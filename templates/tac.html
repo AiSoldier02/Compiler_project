@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TAC Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Three-Address Code Generator</h1>
+        <p class="subtitle">Enter an expression (e.g., x = a + b * c)</p>
+        
+        <div class="generator-box">
+            <input type="text" id="exprInput" placeholder="x = a + b * c">
+            <button onclick="generateData('/api/generate_tac')">Generate Code</button>
+            <div id="output" class="output-container">Output will appear here...</div>
+        </div>
+        <a href="/" class="back-btn">← Back to Home</a>
+    </div>
+
+    <script>
+        async function generateData(endpoint) {
+            const expr = document.getElementById('exprInput').value;
+            const outputDiv = document.getElementById('output');
+            
+            if(!expr) { outputDiv.innerText = "Please enter an expression."; return; }
+            outputDiv.innerText = "Processing...";
+
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ expression: expr })
+            });
+            const data = await response.json();
+            outputDiv.innerText = data.result.join('\n');
+        }
+    </script>
+</body>
+</html>

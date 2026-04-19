@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Compiler Design Suite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Intermediate Code Generator</h1>
+        <p class="subtitle">Select an intermediate code generation module</p>
+        
+        <div class="card-container">
+            <a href="/tac" class="glass-card">
+                <h2>Three-Address<br>Code</h2>
+                <p>Generate TAC using<br>temporary variables.</p>
+            </a>
+            
+            <a href="/quadruple" class="glass-card">
+                <h2>Quadruples</h2>
+                <p>Format: (Operator, Arg1,<br>Arg2, Result)</p>
+            </a>
+            
+            <a href="/triple" class="glass-card">
+                <h2>Triples</h2>
+                <p>Format: (Operator, Arg1,<br>Arg2)</p>
+            </a>
+
+            <a href="/indirect_triple" class="glass-card">
+                <h2>Indirect<br>Triples</h2>
+                <p>Format: Pointers mapped<br>to Triple Instructions.</p>
+            </a>
+            
+            <a href="/postfix" class="glass-card">
+                <h2>Postfix Notation</h2>
+                <p>Convert Infix to<br>Postfix (Reverse Polish).</p>
+            </a>
+            
+            <a href="/syntax_tree" class="glass-card">
+                <h2>Syntax Tree</h2>
+                <p>Generate a hierarchical<br>Abstract Syntax Tree.</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

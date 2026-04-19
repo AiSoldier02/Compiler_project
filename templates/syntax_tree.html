@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Syntax Tree Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    <div class="container glass-panel">
+        <h1 class="glow-text">Syntax Tree Generator</h1>
+        <p class="subtitle">Visualize the hierarchical structure of the expression</p>
+        
+        <div class="generator-box">
+            <input type="text" id="exprInput" placeholder="e.g., x = a + b * c">
+            <button onclick="generateData('/api/generate_syntax_tree')">Generate Tree</button>
+            <div id="output" class="output-container">Output will appear here...</div>
+        </div>
+        <a href="/" class="back-btn">← Back to Home</a>
+    </div>
+
+    <script>
+        async function generateData(endpoint) {
+            const expr = document.getElementById('exprInput').value;
+            const outputDiv = document.getElementById('output');
+            if(!expr) { outputDiv.innerText = "Please enter an expression."; return; }
+            
+            outputDiv.innerText = "Building Tree...";
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ expression: expr })
+            });
+            const data = await response.json();
+            outputDiv.innerText = data.result.join('\n');
+        }
+    </script>
+</body>
+</html>
